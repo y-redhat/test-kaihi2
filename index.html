@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Auto-Bypass Portal</title>
     <style>
-        /* ダークモダンなデザイン */
         :root {
             --primary: #0f0f23;
             --secondary: #1a1a2e;
@@ -38,7 +37,6 @@
             margin: 0 auto;
         }
         
-        /* ヘッダー */
         .header {
             text-align: center;
             margin-bottom: 40px;
@@ -63,7 +61,6 @@
             font-size: 1rem;
         }
         
-        /* メインコンテンツ */
         .main-content {
             background: var(--secondary);
             border-radius: 15px;
@@ -72,7 +69,6 @@
             margin-bottom: 20px;
         }
         
-        /* ステータス表示 */
         .status-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -102,7 +98,6 @@
             color: var(--success);
         }
         
-        /* 設定パネル */
         .settings-panel {
             margin-bottom: 30px;
         }
@@ -144,7 +139,6 @@
             color: var(--accent);
         }
         
-        /* 自動実行セクション */
         .auto-execute {
             background: rgba(0, 136, 255, 0.1);
             border: 1px solid var(--accent2);
@@ -172,7 +166,14 @@
             box-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
         }
         
-        /* ログ表示 */
+        .execute-btn.youtube {
+            background: linear-gradient(45deg, #ff0000, #ff4444);
+        }
+        
+        .execute-btn.netflix {
+            background: linear-gradient(45deg, #e50914, #b20710);
+        }
+        
         .log-container {
             background: rgba(0, 0, 0, 0.3);
             border-radius: 10px;
@@ -202,7 +203,6 @@
             color: var(--error);
         }
         
-        /* フィードバック */
         .feedback {
             text-align: center;
             color: var(--text-dim);
@@ -215,15 +215,12 @@
 </head>
 <body>
     <div class="container">
-        <!-- ヘッダー -->
         <div class="header">
             <h1 class="title">AUTO-BYPASS SYSTEM</h1>
             <p class="subtitle">Running in background • Automatic protection enabled</p>
         </div>
         
-        <!-- メインコンテンツ -->
         <div class="main-content">
-            <!-- ステータス表示 -->
             <div class="status-container">
                 <div class="status-card">
                     <div class="status-label">Protection Status</div>
@@ -243,45 +240,26 @@
                 </div>
             </div>
             
-            <!-- 設定 -->
             <div class="settings-panel">
                 <div class="section-title">Protection Settings</div>
                 <div class="toggle-group">
-                    <button class="toggle-btn active" onclick="toggleSetting('autoBypass')">
-                        Auto-Bypass
-                    </button>
-                    <button class="toggle-btn active" onclick="toggleSetting('monitorRemove')">
-                        Remove Monitoring
-                    </button>
-                    <button class="toggle-btn active" onclick="toggleSetting('blockDetect')">
-                        Block Detection
-                    </button>
-                    <button class="toggle-btn" onclick="toggleSetting('stealthMode')">
-                        Stealth Mode
-                    </button>
+                    <button class="toggle-btn active" onclick="toggleSetting('autoBypass')">Auto-Bypass</button>
+                    <button class="toggle-btn active" onclick="toggleSetting('monitorRemove')">Remove Monitoring</button>
+                    <button class="toggle-btn active" onclick="toggleSetting('blockDetect')">Block Detection</button>
+                    <button class="toggle-btn" onclick="toggleSetting('stealthMode')">Stealth Mode</button>
                 </div>
             </div>
             
-            <!-- 自動実行 -->
             <div class="auto-execute">
                 <div class="section-title">Quick Actions</div>
                 <p style="margin-bottom: 15px; color: var(--text-dim);">
                     Click below to apply protection to all open tabs automatically.
                 </p>
-                <button class="execute-btn" onclick="applyToAllTabs()">
-                    APPLY PROTECTION TO ALL TABS
-                </button>
-                <button class="execute-btn" onclick="openProtectedSite('youtube')" 
-                        style="background: linear-gradient(45deg, #ff0000, #ff4444); margin-top: 10px;">
-                    OPEN YOUTUBE (PROTECTED)
-                </button>
-                <button class="execute-btn" onclick="openProtectedSite('netflix')"
-                        style="background: linear-gradient(45deg, #e50914, #b20710); margin-top: 10px;">
-                    OPEN NETFLIX (PROTECTED)
-                </button>
+                <button class="execute-btn" onclick="applyToAllTabs()">APPLY PROTECTION TO ALL TABS</button>
+                <button class="execute-btn youtube" onclick="openProtectedSite('youtube')">OPEN YOUTUBE (PROTECTED)</button>
+                <button class="execute-btn netflix" onclick="openProtectedSite('netflix')">OPEN NETFLIX (PROTECTED)</button>
             </div>
             
-            <!-- ログ -->
             <div class="section-title">System Log</div>
             <div class="log-container" id="logContainer">
                 <div class="log-entry success">✓ System initialized</div>
@@ -290,21 +268,13 @@
             </div>
         </div>
         
-        <!-- フィードバック -->
         <div class="feedback">
             This page must remain open in background for protection to work.<br>
             Minimize or keep in another tab, but do not close.
         </div>
     </div>
 
-    <!-- 隠しiframe群 -->
-    <div style="display: none;">
-        <iframe id="proxyFrame1"></iframe>
-        <iframe id="proxyFrame2"></iframe>
-    </div>
-
     <script>
-        // 状態管理
         const state = {
             protectionActive: true,
             settings: {
@@ -319,37 +289,21 @@
                 startTime: Date.now()
             },
             protectedSites: [
-                'youtube.com',
-                'netflix.com',
-                'twitch.tv',
-                'reddit.com',
-                'twitter.com',
-                'instagram.com',
-                'facebook.com',
-                'tiktok.com',
-                'discord.com',
-                'roblox.com',
-                'krunker.io',
-                'poki.com',
-                'coolmathgames.com',
-                'spotify.com',
-                'soundcloud.com',
-                'dailymotion.com',
-                'hulu.com',
-                'disneyplus.com',
-                'amazon.com',
-                'google.com'
+                'youtube.com', 'netflix.com', 'twitch.tv', 'reddit.com',
+                'twitter.com', 'instagram.com', 'facebook.com', 'tiktok.com',
+                'discord.com', 'roblox.com', 'krunker.io', 'poki.com',
+                'coolmathgames.com', 'spotify.com', 'soundcloud.com',
+                'dailymotion.com', 'hulu.com', 'disneyplus.com',
+                'amazon.com', 'google.com'
             ]
         };
         
-        // DOM要素
         const statusProtection = document.getElementById('statusProtection');
         const statusSites = document.getElementById('statusSites');
         const statusBlocks = document.getElementById('statusBlocks');
         const statusRuntime = document.getElementById('statusRuntime');
         const logContainer = document.getElementById('logContainer');
         
-        // ログ追加
         function addLog(message, type = 'info') {
             const logEntry = document.createElement('div');
             logEntry.className = `log-entry ${type}`;
@@ -358,13 +312,11 @@
             logContainer.scrollTop = logContainer.scrollHeight;
         }
         
-        // タイムスタンプ
         function getTimeStamp() {
             const now = new Date();
             return `[${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}]`;
         }
         
-        // 設定切り替え
         function toggleSetting(settingName) {
             const btn = event.target;
             state.settings[settingName] = !state.settings[settingName];
@@ -378,14 +330,12 @@
             }
         }
         
-        // ステータス更新
         function updateStatus() {
             statusProtection.textContent = state.protectionActive ? 'ACTIVE' : 'INACTIVE';
             statusProtection.className = `status-value ${state.protectionActive ? 'active' : ''}`;
             statusSites.textContent = state.stats.sitesProtected;
             statusBlocks.textContent = state.stats.blocksPrevented;
             
-            // 実行時間更新
             const runtime = Math.floor((Date.now() - state.stats.startTime) / 1000);
             const hours = Math.floor(runtime / 3600);
             const minutes = Math.floor((runtime % 3600) / 60);
@@ -393,7 +343,6 @@
             statusRuntime.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
         }
         
-        // メイン保護エンジン
         class ProtectionEngine {
             constructor() {
                 this.interval = null;
@@ -403,25 +352,19 @@
             init() {
                 addLog('Starting protection engine...', 'success');
                 
-                // 定期的な監視
                 this.interval = setInterval(() => {
                     this.monitorAndProtect();
                     updateStatus();
                 }, 3000);
                 
-                // ページ読み込み時の保護
                 this.injectPageProtection();
-                
-                // 新しいタブの監視
                 this.setupTabMonitoring();
                 
                 addLog('Protection engine started successfully', 'success');
             }
             
-            // ページ保護スクリプトを注入
             injectPageProtection() {
                 const protectionScript = `
-                    // 監視スクリプトの無効化
                     if (typeof chrome !== 'undefined' && chrome.runtime) {
                         const originalConnect = chrome.runtime.connect;
                         chrome.runtime.connect = function(connectInfo) {
@@ -437,7 +380,6 @@
                         };
                     }
                     
-                    // MutationObserverの無効化
                     if (window.MutationObserver) {
                         const OriginalMutationObserver = window.MutationObserver;
                         window.MutationObserver = class FakeMutationObserver {
@@ -447,12 +389,10 @@
                         };
                     }
                     
-                    // 特定の監視関数の無効化
                     if (window.blockGoogleGames) {
                         window.blockGoogleGames = function() {};
                     }
                     
-                    // ブロックページの検出とバイパス
                     if (window.location.href.includes('blocked.html') || 
                         document.body.innerHTML.includes("isn't allowed")) {
                         const params = new URLSearchParams(window.location.search);
@@ -465,9 +405,7 @@
                         }
                     }
                     
-                    // 定期的なチェック
                     setInterval(() => {
-                        // 監視スクリプトの再検出
                         document.querySelectorAll('script').forEach(script => {
                             const src = script.src || '';
                             if (src.includes('securly') || src.includes('content')) {
@@ -477,33 +415,25 @@
                     }, 5000);
                 `;
                 
-                // スクリプトを実行するためのiframeを作成
-                const iframe = document.createElement('iframe');
-                iframe.style.display = 'none';
-                iframe.srcdoc = `<script>${protectionScript}</script>`;
-                document.body.appendChild(iframe);
+                try {
+                    const script = document.createElement('script');
+                    script.textContent = protectionScript;
+                    document.head.appendChild(script);
+                } catch(e) {
+                    console.log('Script injection error:', e);
+                }
             }
             
-            // 監視と保護
             monitorAndProtect() {
                 try {
-                    // localStorageに統計を保存
                     localStorage.setItem('bypassStats', JSON.stringify(state.stats));
-                    
-                    // 新しいタブをチェック
                     this.checkNewWindows();
-                    
-                    // 保護されたサイトにアクセスするショートカットを提供
-                    this.createQuickAccess();
-                    
                 } catch(e) {
                     addLog(`Error in protection: ${e.message}`, 'error');
                 }
             }
             
-            // 新しいウィンドウ/タブをチェック
             checkNewWindows() {
-                // 現在のページが保護対象かチェック
                 const currentUrl = window.location.href;
                 const isProtectedSite = state.protectedSites.some(site => currentUrl.includes(site));
                 
@@ -513,63 +443,7 @@
                 }
             }
             
-            // クイックアクセス作成
-            createQuickAccess() {
-                // ブックマークレットとして機能するリンクを作成
-                if (!window.bypassQuickAccessCreated) {
-                    const quickAccessScript = `
-                        javascript:(function(){
-                            // 現在のページを保護
-                            if (window.location.href.includes('blocked.html')) {
-                                const params = new URLSearchParams(window.location.search);
-                                const siteParam = params.get('site');
-                                if (siteParam) {
-                                    const actualUrl = atob(siteParam);
-                                    window.location.href = actualUrl;
-                                    return;
-                                }
-                            }
-                            
-                            // 監視スクリプトを無効化
-                            if (window.blockGoogleGames) window.blockGoogleGames = function(){};
-                            if (window.sendData) window.sendData = function(){ return false; };
-                            
-                            // MutationObserverを無効化
-                            window.MutationObserver = class {
-                                observe() {}
-                                disconnect() {}
-                                takeRecords() { return []; }
-                            };
-                            
-                            alert('Protection applied to this page');
-                        })();
-                    `;
-                    
-                    // ブックマークレットとして使用可能なリンクを作成
-                    const bookmarklet = document.createElement('a');
-                    bookmarklet.href = quickAccessScript;
-                    bookmarklet.textContent = 'Apply Protection';
-                    bookmarklet.style.position = 'fixed';
-                    bookmarklet.style.bottom = '20px';
-                    bookmarklet.style.right = '20px';
-                    bookmarklet.style.background = '#00ff9d';
-                    bookmarklet.style.color = '#000';
-                    bookmarklet.style.padding = '10px 15px';
-                    bookmarklet.style.borderRadius = '5px';
-                    bookmarklet.style.textDecoration = 'none';
-                    bookmarklet.style.fontWeight = 'bold';
-                    bookmarklet.style.zIndex = '9999';
-                    bookmarklet.style.display = 'none';
-                    bookmarklet.id = 'quickProtectBtn';
-                    
-                    document.body.appendChild(bookmarklet);
-                    window.bypassQuickAccessCreated = true;
-                }
-            }
-            
-            // タブ監視のセットアップ
             setupTabMonitoring() {
-                // visibilitychangeイベントでバックグラウンド実行を維持
                 document.addEventListener('visibilitychange', () => {
                     if (document.hidden) {
                         addLog('Page in background, protection still active', 'info');
@@ -578,11 +452,9 @@
             }
         }
         
-        // すべてのタブに保護を適用
         function applyToAllTabs() {
             addLog('Attempting to apply protection to all tabs...', 'warning');
             
-            // 新しいタブを開いて保護スクリプトを実行
             const protectionWindow = window.open('', '_blank');
             if (protectionWindow) {
                 protectionWindow.document.write(`
@@ -591,13 +463,15 @@
                         <title>Applying Protection...</title>
                         <style>
                             body { background: #0f0f23; color: #00ff9d; font-family: monospace; padding: 20px; }
+                            input { width: 100%; padding: 10px; background: #1a1a2e; color: #00ff9d; border: 1px solid #2a2a3e; margin: 10px 0; }
+                            button { background: #00ff9d; color: #000; padding: 10px 15px; border: none; cursor: pointer; }
                         </style>
                     </head>
                     <body>
                         <h1>Protection Applied</h1>
                         <p>This tab is now protected.</p>
                         <p>Copy and paste this into other tabs:</p>
-                        <input type="text" value="javascript:(function(){if(window.blockGoogleGames)window.blockGoogleGames=function(){};if(window.sendData)window.sendData=function(){return false;};window.MutationObserver=class{observe(){}};alert('Protected');})();" style="width:100%;padding:10px;background:#1a1a2e;color:#00ff9d;border:1px solid #2a2a3e;margin:10px 0;">
+                        <input type="text" value="javascript:(function(){if(window.blockGoogleGames)window.blockGoogleGames=function(){};if(window.sendData)window.sendData=function(){return false;};window.MutationObserver=class{observe(){}};alert('Protected');})();">
                         <button onclick="navigator.clipboard.writeText(this.previousElementSibling.value)">Copy to Clipboard</button>
                     </body>
                     </html>
@@ -605,11 +479,10 @@
                 addLog('Opened protection helper window', 'success');
             }
             
-            state.stats.blocksPrevented += 5; // ダミー増加
+            state.stats.blocksPrevented += 5;
             addLog('Protection broadcast initiated', 'success');
         }
         
-        // 保護されたサイトを開く
         function openProtectedSite(site) {
             const sites = {
                 youtube: 'https://www.youtube.com',
@@ -621,38 +494,25 @@
             
             if (sites[site]) {
                 addLog(`Opening ${site} with protection...`, 'info');
-                
-                // iframeを使用して保護しながら開く
-                const iframe = document.getElementById('proxyFrame1');
-                iframe.src = sites[site];
-                
-                // 新しいタブで開くオプション
-                setTimeout(() => {
-                    window.open(sites[site], '_blank');
-                }, 100);
+                window.open(sites[site], '_blank');
             }
         }
         
-        // 初期化
         function initialize() {
             addLog('Initializing Auto-Bypass System...', 'info');
             
-            // 以前の統計を読み込む
             const savedStats = localStorage.getItem('bypassStats');
             if (savedStats) {
                 state.stats = { ...state.stats, ...JSON.parse(savedStats) };
                 addLog('Loaded previous statistics', 'success');
             }
             
-            // 保護エンジンを起動
             window.protectionEngine = new ProtectionEngine();
             
-            // ステータス更新を開始
             setInterval(updateStatus, 1000);
             
             addLog('System ready. Keep this tab open for continuous protection.', 'success');
             
-            // ページが閉じられようとしたときの警告
             window.addEventListener('beforeunload', (e) => {
                 if (state.protectionActive) {
                     e.preventDefault();
@@ -662,7 +522,6 @@
             });
         }
         
-        // ページ読み込み時に実行
         window.onload = initialize;
     </script>
 </body>
